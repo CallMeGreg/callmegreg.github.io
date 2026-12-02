@@ -69,15 +69,16 @@ function Hero() {
   return (
     <section className="lp-hero" aria-labelledby="hero-heading">
       <div className="lp-avatar lp-enter"><Portrait /></div>
-      <h1 id="hero-heading" className="lp-eyebrow lp-enter lp-enter-1">{profile.name} <span>/</span> Solutions architect at GitHub</h1>
+      <h1 id="hero-heading" className="lp-eyebrow lp-enter lp-enter-1">{profile.name} <span>/</span> Solution Architect at GitHub</h1>
     </section>
   );
 }
 
-function SectionHeading({ number, label, title, children }) {
+function SectionHeading({ number, label, title, headingId, children }) {
+  const Label = title ? 'p' : 'h2';
   return (
     <div className="lp-section-heading lp-reveal">
-      <div><p className="lp-eyebrow"><span className="lp-section-number">{number} /</span> {label}</p><h2>{title}</h2></div>
+      <div><Label id={headingId} className={title ? 'lp-eyebrow' : 'lp-eyebrow lp-section-label'}><span className="lp-section-number">{number} /</span> {label}</Label>{title && <h2>{title}</h2>}</div>
       {children}
     </div>
   );
@@ -86,7 +87,7 @@ function SectionHeading({ number, label, title, children }) {
 function Repositories() {
   return (
     <section id="work" className="lp-section" aria-labelledby="repositories-heading">
-      <SectionHeading number="01" label="Pinned repositories" title={<span id="repositories-heading">Ideas, shipped.</span>}>
+      <SectionHeading number="01" label="Featured work" headingId="repositories-heading">
         <ExternalLink className="lp-text-link" href={`${profile.url}?tab=repositories`}>All repositories <Icon name="external" /></ExternalLink>
       </SectionHeading>
       <div className="lp-repo-grid">
@@ -124,12 +125,12 @@ function ArchitectureArt() {
 function Writing() {
   return (
     <section id="writing" className="lp-section" aria-labelledby="writing-heading">
-      <SectionHeading number="02" label="Field notes" title={<span id="writing-heading">Built to be shared.</span>}>
+      <SectionHeading number="02" label="Thought Leadership" headingId="writing-heading">
         <span className="lp-section-aside">From the work. For the community.</span>
       </SectionHeading>
       <div className="lp-writing-grid">
         <div className="lp-architecture-card lp-reveal">
-          <div className="lp-architecture-intro"><div><p className="lp-eyebrow"><Icon name="github" /> GitHub Well-Architected</p><h3>Better foundations.<br />Bigger possibilities.</h3><p>My contributions to building well, at scale.</p></div><ArchitectureArt /></div>
+          <div className="lp-architecture-intro"><div><p className="lp-eyebrow"><Icon name="github" /> GitHub Well-Architected</p><h3>Notes from the field</h3></div><ArchitectureArt /></div>
           <div className="lp-architecture-links">
             {architecture.map((article, index) => (
               <ExternalLink href={article.url} key={article.path}><span className="lp-article-number">0{index + 1}</span><span>{article.title}</span><Icon name="external" /></ExternalLink>
@@ -163,11 +164,14 @@ function Playground() {
           <span className="lp-platform-count" aria-label={`${applets.length} apps`}>{String(applets.length).padStart(2, '0')}</span>
         </div>
         <div className="lp-applet-grid lp-reveal" id="applet-gallery">
-          {applets.map((applet, index) => (
-            <Link to={applet.path} key={applet.path} className="lp-applet-card" style={{ '--applet-color': applet.color }}>
-              <div className="lp-applet-cover"><img src={applet.image} alt="" loading="lazy" width="320" height="320" /><span className="lp-applet-category">{applet.category}</span><span className="lp-applet-launch"><Icon /></span></div>
-              <div className="lp-applet-title"><h4>{applet.name}</h4><span>0{index + 1}</span></div>
-              <p>{applet.description}</p>
+          {applets.map((applet) => (
+            <Link to={applet.path} key={applet.path} className="lp-applet-card">
+              <div className="lp-applet-cover"><img src={applet.image} alt="" loading="lazy" width="80" height="80" /></div>
+              <div className="lp-applet-copy">
+                <div className="lp-applet-title"><h4>{applet.name}</h4><span className="lp-applet-category">{applet.category}</span></div>
+                <p>{applet.description}</p>
+              </div>
+              <span className="lp-applet-launch" aria-hidden="true"><Icon /></span>
             </Link>
           ))}
         </div>

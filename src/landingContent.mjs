@@ -13,7 +13,7 @@ export const profile = {
 export const repositories = [
   {
     name: 'agentic-alert-triage',
-    description: 'Security alerts. Meet your AI teammate.',
+    description: 'Automate agentic review of alert dismissal requests at scale.',
     detail: 'Agentic triage for security alert dismissal requests.',
     url: 'https://github.com/CallMeGreg/agentic-alert-triage',
     language: 'JavaScript',
@@ -44,7 +44,7 @@ export const architecture = [
 export const articles = [
   {
     title: 'Staying evergreen',
-    description: 'Automating secure access and repo hygiene.',
+    description: 'How we automated secure access and repo hygiene across a shared GitHub organization.',
     fullTitle: 'Staying evergreen: How we automated secure access and repo hygiene in a shared org',
     category: 'Platform security',
     url: 'https://github.blog/engineering/platform-security/staying-evergreen-how-we-automated-secure-access-and-repo-hygiene-in-a-shared-org/',
@@ -52,7 +52,7 @@ export const articles = [
   },
   {
     title: 'Not just for developers',
-    description: 'Copilot for product and security teams.',
+    description: 'Copilot use cases for product and security teams',
     fullTitle: 'Not just for developers: How product and security teams can use GitHub Copilot',
     category: 'GitHub Copilot',
     url: 'https://github.blog/ai-and-ml/github-copilot/not-just-for-developers-how-product-and-security-teams-can-use-github-copilot/',
