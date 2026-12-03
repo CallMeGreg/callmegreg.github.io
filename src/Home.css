@@ -45,10 +45,10 @@
 .lp .lp-header-github > .lp-icon { width: 28px; height: 28px; }
 .lp .lp-hero { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; padding: 55px 0 75px; }
 .lp .lp-eyebrow { display: flex; align-items: center; gap: 9px; color: var(--lp-muted); font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.6px; line-height: 1.6; }
-.lp .lp-hero .lp-eyebrow { justify-content: center; font-size: 9px; letter-spacing: 1.2px; }
-.lp .lp-hero .lp-eyebrow > span { color: #b8bdb6; margin-inline: 5px; }
-.lp .lp-avatar { position: relative; width: 100px; height: 100px; margin-bottom: 25px; }
+.lp .lp-avatar { position: relative; width: 100px; height: 100px; margin-bottom: 22px; }
 .lp .lp-portrait { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 20px #233b3612; border: 4px solid var(--lp-surface); }
+.lp .lp-hero-name { max-width: 100%; font-size: clamp(32px, 4vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.lp .lp-hero-role { margin-top: 10px; color: var(--lp-muted); font-size: clamp(16px, 1.6vw, 18px); line-height: 1.4; }
 .lp .lp-primary { display: inline-flex; justify-content: center; align-items: center; gap: 17px; padding: 13px 24px; min-height: 48px; border: 1px solid transparent; border-radius: 30px; background: light-dark(#263b2e, #b4d5ac); color: light-dark(#fff, #16241b); font-size: 12px; font-weight: 600; transition: box-shadow 220ms, transform 220ms; }
 .lp .lp-primary > .lp-icon { width: 18px; }
 .lp .lp-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px #263b2e24; }
@@ -61,7 +61,6 @@
 .lp .lp-text-link { display: inline-flex; align-items: center; gap: 10px; color: var(--lp-muted); font-size: 11px; white-space: nowrap; }
 .lp .lp-text-link:hover { color: var(--lp-accent); }
 .lp .lp-text-link > .lp-icon { width: 15px; height: 15px; }
-.lp .lp-section-aside { color: var(--lp-muted); font-size: 11px; padding-bottom: 4px; }
 .lp .lp-repo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; margin-bottom: 72px; }
 .lp .lp-repo-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 27px 32px 21px; background: light-dark(#f0f2eb, #1c2a21); border-radius: var(--lp-radius); overflow: hidden; transition: transform 300ms, background 300ms, box-shadow 300ms; }
 .lp .lp-repo-card:hover { transform: translateY(-5px); background: light-dark(#e9eee3, #233429); box-shadow: 0 12px 30px #333f2610; }
@@ -132,10 +131,9 @@
 .lp .lp-blog-card > .lp-icon { width: 14px; height: 14px; align-self: flex-start; color: var(--lp-muted); }
 
 .lp .lp-platform-group + .lp-platform-group { margin-top: 52px; }
-.lp .lp-platform-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; padding-bottom: 15px; border-bottom: 1px solid var(--lp-line); }
+.lp .lp-platform-heading { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; padding-bottom: 15px; border-bottom: 1px solid var(--lp-line); }
 .lp .lp-platform-heading h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -0.3px; }
 .lp .lp-platform-heading .lp-icon { width: 19px; height: 19px; color: var(--lp-accent); }
-.lp .lp-platform-count { font-family: monospace; font-size: 10px; color: var(--lp-muted); }
 .lp .lp-applet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
 .lp .lp-applet-card { min-width: 0; display: flex; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--lp-line); }
 .lp .lp-applet-cover { flex: 0 0 72px; height: 72px; border-radius: 12px; overflow: hidden; border: 1px solid var(--lp-line); background: var(--lp-surface); }
@@ -185,7 +183,6 @@
   .lp .lp-header { height: 82px; gap: 20px; }
   .lp .lp-nav { position: static; transform: none; margin-left: auto; gap: 22px; }
   .lp .lp-header-github { margin-left: 0; }
-  .lp .lp-hero .lp-eyebrow { font-size: 8px; letter-spacing: 1px; }
   .lp .lp-section { padding-top: 45px; }
   .lp .lp-section-heading h2 { font-size: 33px; }
   .lp .lp-repo-card { padding: 22px; }
@@ -206,7 +203,6 @@
   .lp .lp-applet-cover { flex-basis: 56px; height: 56px; }
   .lp .lp-applet-card { gap: 12px; }
   .lp .lp-mobile-grid { grid-template-columns: 1fr; gap: 14px; }
-  .lp .lp-section-aside { max-width: 135px; text-align: right; font-size: 9px; }
 }
 
 @media (max-width: 580px) {
@@ -219,8 +215,6 @@
   .lp .lp-header-github > .lp-icon { width: 24px; height: 24px; }
   .lp .lp-hero { padding: 40px 0 50px; }
   .lp .lp-avatar { width: 84px; height: 84px; margin-bottom: 24px; }
-  .lp .lp-hero .lp-eyebrow { flex-wrap: wrap; font-size: 7px; gap: 5px; }
-  .lp .lp-hero .lp-eyebrow > span { margin-inline: 2px; }
   .lp .lp-primary { padding: 12px 15px; gap: 12px; min-height: 44px; font-size: 10px; }
   .lp .lp-section { padding-top: 40px; scroll-margin-top: 22px; }
   .lp .lp-section-heading { gap: 15px; margin-bottom: 23px; align-items: flex-end; }
@@ -236,7 +230,6 @@
   .lp .lp-repo-card > p { font-size: 11px; margin-bottom: 24px; }
   .lp .lp-repo-footer { font-size: 9px; }
   .lp .lp-writing-grid { gap: 22px; margin-bottom: 45px; }
-  .lp .lp-section-aside { display: none; }
   .lp .lp-architecture-intro { padding: 24px; min-height: 215px; }
   .lp .lp-architecture-intro h3 { font-size: 26px; }
   .lp .lp-architecture-art { width: 250px; top: 45px; right: -108px; opacity: 0.45; }
@@ -251,7 +244,6 @@
   .lp .lp-blog-card > .lp-icon { top: 18px; right: 17px; width: 12px; }
   .lp .lp-blog-copy .lp-eyebrow { font-size: 7px; letter-spacing: 1px; }
   .lp .lp-blog-label .lp-text-link { font-size: 9px; }
-  .lp .lp-playground .lp-section-heading h2 { max-width: 230px; }
   .lp .lp-applet-grid { grid-template-columns: 1fr; }
   .lp .lp-applet-card { padding-block: 12px; }
   .lp .lp-applet-copy > p { font-size: 13px; }
