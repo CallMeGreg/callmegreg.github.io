@@ -69,17 +69,16 @@ function Hero() {
   return (
     <section className="lp-hero" aria-labelledby="hero-heading">
       <div className="lp-avatar lp-enter"><Portrait /></div>
-      <h1 id="hero-heading" className="lp-eyebrow lp-enter lp-enter-1">{profile.name} <span>/</span> Solution Architect at GitHub</h1>
+      <h1 id="hero-heading" className="lp-hero-name lp-enter lp-enter-1">{profile.name}</h1>
+      <p className="lp-hero-role">Solution Architect at GitHub</p>
     </section>
   );
 }
 
-function SectionHeading({ number, label, title, headingId, children }) {
-  const Label = title ? 'p' : 'h2';
+function SectionHeading({ number, label, headingId }) {
   return (
     <div className="lp-section-heading lp-reveal">
-      <div><Label id={headingId} className={title ? 'lp-eyebrow' : 'lp-eyebrow lp-section-label'}><span className="lp-section-number">{number} /</span> {label}</Label>{title && <h2>{title}</h2>}</div>
-      {children}
+      <h2 id={headingId} className="lp-eyebrow lp-section-label"><span className="lp-section-number">{number} /</span> {label}</h2>
     </div>
   );
 }
@@ -87,9 +86,7 @@ function SectionHeading({ number, label, title, headingId, children }) {
 function Repositories() {
   return (
     <section id="work" className="lp-section" aria-labelledby="repositories-heading">
-      <SectionHeading number="01" label="Featured work" headingId="repositories-heading">
-        <ExternalLink className="lp-text-link" href={`${profile.url}?tab=repositories`}>All repositories <Icon name="external" /></ExternalLink>
-      </SectionHeading>
+      <SectionHeading number="01" label="Featured work" headingId="repositories-heading" />
       <div className="lp-repo-grid">
         {repositories.map((repository, index) => (
           <ExternalLink key={repository.name} className={`lp-repo-card lp-reveal lp-repo-${index}`} href={repository.url}>
@@ -125,9 +122,7 @@ function ArchitectureArt() {
 function Writing() {
   return (
     <section id="writing" className="lp-section" aria-labelledby="writing-heading">
-      <SectionHeading number="02" label="Thought Leadership" headingId="writing-heading">
-        <span className="lp-section-aside">From the work. For the community.</span>
-      </SectionHeading>
+      <SectionHeading number="02" label="Thought Leadership" headingId="writing-heading" />
       <div className="lp-writing-grid">
         <div className="lp-architecture-card lp-reveal">
           <div className="lp-architecture-intro"><div><p className="lp-eyebrow"><Icon name="github" /> GitHub Well-Architected</p><h3>Notes from the field</h3></div><ArchitectureArt /></div>
@@ -155,13 +150,10 @@ function Writing() {
 function Playground() {
   return (
     <section id="playground" className="lp-section lp-playground" aria-labelledby="playground-heading">
-      <SectionHeading number="03" label="The playground" title={<span id="playground-heading">Not everything is work.</span>}>
-        <span className="lp-section-aside">Fun little side quests.</span>
-      </SectionHeading>
+      <SectionHeading number="03" label="The playground" headingId="playground-heading" />
       <section className="lp-platform-group" aria-labelledby="web-apps-heading">
         <div className="lp-platform-heading lp-reveal">
           <h3 id="web-apps-heading"><Icon name="browser" /> Web apps</h3>
-          <span className="lp-platform-count" aria-label={`${applets.length} apps`}>{String(applets.length).padStart(2, '0')}</span>
         </div>
         <div className="lp-applet-grid lp-reveal" id="applet-gallery">
           {applets.map((applet) => (
@@ -179,7 +171,6 @@ function Playground() {
       <section id="ios-apps" className="lp-platform-group lp-platform-mobile" aria-labelledby="ios-apps-heading">
         <div className="lp-platform-heading lp-reveal">
           <h3 id="ios-apps-heading"><Icon name="phone" /> iOS apps</h3>
-          <span className="lp-platform-count" aria-label={`${mobileApps.length} apps`}>{String(mobileApps.length).padStart(2, '0')}</span>
         </div>
         <div className="lp-mobile-grid">
           {mobileApps.map((app) => (
